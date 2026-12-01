@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Matematik Sarguzasht — 1–5-sinflar uchun interaktiv o‘yin</title>
+  <meta name="description" content="1-sinfdan 5-sinfgacha bo‘lgan maktab o‘quvchilari uchun 6000 ta noyob masala va misollardan iborat tezkor va qiziqarli matematik o‘yin.">
+  <meta name="theme-color" content="#0f1742">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- ========== 1. START SCREEN ========== -->
+    <section id="screen-start" class="screen active">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="pill-badge">✨ 6 000 ta saralangan masala</span>
+          <button id="btnSoundStart" class="icon-btn sound-toggle" type="button" aria-label="Ovozni yoqish yoki o‘chirish" title="Ovoz">🔊</button>
+        </div>
+        <div class="rocket-wrap" aria-hidden="true">
+          <div class="rocket">🚀</div>
+        </div>
+        <h1>Matematik Sarguzasht</h1>
+        <p class="subtitle">Sinfingizni tanlang, yulduzlar to‘plang va chempion bo‘ling!</p>
+      </header>
+
+      <div class="grade-grid" id="gradeGrid" role="list"></div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <label class="control-label">🎯 Qiyinlik darajasi</label>
+          <div class="segmented" id="diffOptions">
+            <button type="button" data-diff="mix" class="seg-btn active">Aralash</button>
+            <button type="button" data-diff="1" class="seg-btn">Oson</button>
+            <button type="button" data-diff="2" class="seg-btn">O‘rta</button>
+            <button type="button" data-diff="3" class="seg-btn">Qiyin</button>
+          </div>
+        </div>
+
+        <div class="control-row-2">
+          <div class="control-group">
+            <label class="control-label">📝 Savollar soni</label>
+            <div class="segmented" id="lengthOptions">
+              <button type="button" data-len="10" class="seg-btn active">10 ta</button>
+              <button type="button" data-len="20" class="seg-btn">20 ta</button>
+              <button type="button" data-len="30" class="seg-btn">30 ta</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">⏱️ Rejim</label>
+            <div class="segmented" id="modeOptions">
+              <button type="button" data-mode="timed" class="seg-btn active">Vaqtli</button>
+              <button type="button" data-mode="zen" class="seg-btn">Erkin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="start-footer">
+        <div class="total-stars" id="totalStarsBanner">⭐ Jami yulduzlar: <strong>0</strong></div>
+        <div class="kbd-hint">⌨️ Klaviatura: <strong>1–4</strong> javob, <strong>Enter</strong> keyingi savol</div>
+      </footer>
+    </section>
+
+    <!-- ========== 2. GAME SCREEN ========== -->
+    <section id="screen-game" class="screen">
+      <div class="topbar">
+        <button id="btnHome" class="icon-btn" type="button" aria-label="Bosh sahifaga qaytish" title="Bosh sahifa">🏠</button>
+        <div class="hearts" id="hearts" aria-label="Jonlar">❤️❤️❤️</div>
+        <div class="streak-pill" id="streakPill" hidden>🔥 <span id="streakNum">0</span></div>
+        <div class="score-pill" id="scoreLabel">⭐ 0</div>
+        <button id="btnSoundGame" class="icon-btn sound-toggle" type="button" aria-label="Ovozni o‘chirish/yoqish">🔊</button>
+      </div>
+
+      <div class="timer-row" id="timerRow">
+        <div class="timerWrap"><div class="timerBar" id="timerBar"></div></div>
+        <span class="timer-sec" id="timerSec">18s</span>
+      </div>
+
+      <div class="progress-meta">
+        <span id="gradeBadge" class="grade-chip">1-sinf</span>
+        <span id="qIndex" class="qIndex">1 / 10</span>
+        <span id="topicTag" class="topic-chip">Qo‘shish</span>
+      </div>
+      <div class="progressWrap"><div class="progressBar" id="progressBar"></div></div>
+
+      <div class="card" id="questionCard">
+        <div class="card-top-row">
+          <span class="diff-dot" id="diffBadge">Oson</span>
+          <button id="btnHint" class="hint-btn" type="button" title="Yechim yo‘lini ko‘rish">💡 Yordam</button>
+        </div>
+        <div class="question" id="questionText">Yuklanmoqda...</div>
+        <div class="visual-aid" id="visualAid" hidden></div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div class="feedback-box" id="feedbackBox" aria-live="polite" hidden>
+        <div class="fb-header">
+          <span class="fb-status" id="fbStatus"></span>
+          <button id="btnNext" class="btn-next" type="button">Keyingi ➡️</button>
+        </div>
+        <p class="fb-explain" id="fbExplain"></p>
+      </div>
+    </section>
+
+    <!-- ========== 3. END SCREEN ========== -->
+    <section id="screen-end" class="screen">
+      <div class="trophy-wrap">
+        <div class="trophy" id="trophyIcon">🏆</div>
+      </div>
+      <h2 id="endTitle">Ajoyib natija!</h2>
+      <p id="endMsg" class="end-msg"></p>
+
+      <div class="statsRow">
+        <div class="stat">
+          <div class="statVal" id="statScore">0</div>
+          <div class="statLbl">Ball</div>
+        </div>
+        <div class="stat">
+          <div class="statVal" id="statAcc">0%</div>
+          <div class="statLbl">Aniqlik</div>
+        </div>
+        <div class="stat">
+          <div class="statVal" id="statStreak">0</div>
+          <div class="statLbl">Eng uzun seriya</div>
+        </div>
+        <div class="stat">
+          <div class="statVal" id="statTime">0s</div>
+          <div class="statLbl">O‘rtacha vaqt</div>
+        </div>
+      </div>
+
+      <div id="reviewSection" class="review-box" hidden>
+        <h3>📋 Xato qilingan misollar tahlili</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+
+      <div class="endBtns">
+        <button id="btnAgain" class="btn-primary" type="button">🔁 Yana o‘ynash</button>
+        <button id="btnChangeGrade" class="btn-secondary" type="button">🎓 Boshqa sinfni tanlash</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
