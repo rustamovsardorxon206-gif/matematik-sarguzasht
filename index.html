@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Matematik Sarguzasht — 1–5-sinflar uchun interaktiv o‘yin</title>
-  <meta name="description" content="1-sinfdan 5-sinfgacha bo‘lgan maktab o‘quvchilari uchun 6000 ta noyob masala va misollardan iborat tezkor va qiziqarli matematik o‘yin.">
+  <meta name="description" content="1-sinfdan 5-sinfgacha bo‘lgan maktab o‘quvchilari uchun 6000 ta noyob masala, o‘quvchi profili, reyting va faxriy diplomli matematik o‘yin.">
   <meta name="theme-color" content="#0f1742">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,19 +21,113 @@
   <div id="confettiLayer" aria-hidden="true"></div>
 
   <main id="app">
-    <!-- ========== 1. START SCREEN ========== -->
-    <section id="screen-start" class="screen active">
-      <header class="hero">
-        <div class="hero-top">
-          <span class="pill-badge">✨ 6 000 ta saralangan masala</span>
-          <button id="btnSoundStart" class="icon-btn sound-toggle" type="button" aria-label="Ovozni yoqish yoki o‘chirish" title="Ovoz">🔊</button>
-        </div>
+    <!-- ========== 0. PROFILE / REGISTRATION SCREEN ========== -->
+    <section id="screen-profile" class="screen">
+      <header class="hero compact">
         <div class="rocket-wrap" aria-hidden="true">
-          <div class="rocket">🚀</div>
+          <div class="rocket">🎒</div>
         </div>
-        <h1>Matematik Sarguzasht</h1>
-        <p class="subtitle">Sinfingizni tanlang, yulduzlar to‘plang va chempion bo‘ling!</p>
+        <h1 id="profileFormTitle">Tanishib olaylik!</h1>
+        <p class="subtitle">Ma’lumotlaringiz diplom va reyting jadvalida ko‘rinadi</p>
       </header>
+
+      <form id="profileForm" class="profile-form" novalidate>
+        <div class="form-group">
+          <label class="form-label">🎭 Qahramonni tanlang</label>
+          <div class="avatar-picker" id="avatarPicker"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="inputProfileName">👤 Ism va familiya *</label>
+            <input id="inputProfileName" type="text" maxlength="40" placeholder="Masalan: Ali Valiyev" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputProfileAge">🎂 Yoshingiz *</label>
+            <input id="inputProfileAge" type="number" min="5" max="18" placeholder="Masalan: 9" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="inputProfileRegion">📍 Hudud (Viloyat) *</label>
+            <select id="inputProfileRegion" required>
+              <option value="">Tanlang...</option>
+              <option value="Toshkent shahri">Toshkent shahri</option>
+              <option value="Toshkent viloyati">Toshkent viloyati</option>
+              <option value="Andijon viloyati">Andijon viloyati</option>
+              <option value="Buxoro viloyati">Buxoro viloyati</option>
+              <option value="Farg‘ona viloyati">Farg‘ona viloyati</option>
+              <option value="Jizzax viloyati">Jizzax viloyati</option>
+              <option value="Namangan viloyati">Namangan viloyati</option>
+              <option value="Navoiy viloyati">Navoiy viloyati</option>
+              <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+              <option value="Qoraqalpog‘iston">Qoraqalpog‘iston</option>
+              <option value="Samarqand viloyati">Samarqand viloyati</option>
+              <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+              <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+              <option value="Xorazm viloyati">Xorazm viloyati</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputProfileDistrict">🏙️ Tuman / shahar</label>
+            <input id="inputProfileDistrict" type="text" maxlength="32" placeholder="Masalan: Chilonzor">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="inputProfileSchool">🏫 Maktab raqami *</label>
+            <input id="inputProfileSchool" type="text" maxlength="30" placeholder="Masalan: 45" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputProfileClass">📚 Sinf harfi (ixtiyoriy)</label>
+            <input id="inputProfileClass" type="text" maxlength="6" placeholder="Masalan: 3-A">
+          </div>
+        </div>
+
+        <p id="profileError" class="form-error" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary full-w">🚀 Saqlash va boshlash</button>
+          <button type="button" id="btnCancelProfile" class="btn-secondary full-w" hidden>Bekor qilish</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== 1. START SCREEN ========== -->
+    <section id="screen-start" class="screen">
+      <div class="profile-bar">
+        <div class="profile-summary" id="profileSummaryBtn" title="Profilni tahrirlash">
+          <div class="profile-avatar" id="headerAvatar">🚀</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="headerName">O‘quvchi</div>
+            <div class="profile-sub" id="headerSub">Maktab ma’lumotlari</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btnEditProfile" class="icon-btn" type="button" title="Profilni o‘zgartirish" aria-label="Profilni o‘zgartirish">✏️</button>
+          <button id="btnOpenBadges" class="icon-btn" type="button" title="Yutuqlar va medallar" aria-label="Yutuqlar">🏅</button>
+          <button id="btnOpenLeaderboard" class="icon-btn" type="button" title="Reyting jadvali" aria-label="Reyting">🏆</button>
+          <button id="btnSoundStart" class="icon-btn sound-toggle" type="button" title="Ovoz" aria-label="Ovozni yoqish yoki o‘chirish">🔊</button>
+        </div>
+      </div>
+
+      <header class="hero compact-home">
+        <span class="pill-badge">✨ 6 000 ta saralangan masala</span>
+        <h1>Matematik Sarguzasht</h1>
+        <p class="subtitle" id="welcomeGreeting">Sinfingizni tanlang va chempion bo‘ling!</p>
+      </header>
+
+      <div class="daily-goal-card">
+        <div class="daily-goal-top">
+          <span>🎯 Bugungi maqsad</span>
+          <strong id="dailyGoalText">0 / 20 to‘g‘ri javob</strong>
+        </div>
+        <div class="daily-bar-wrap">
+          <div class="daily-bar" id="dailyGoalBar"></div>
+        </div>
+      </div>
 
       <div class="grade-grid" id="gradeGrid" role="list"></div>
 
@@ -70,7 +164,7 @@
 
       <footer class="start-footer">
         <div class="total-stars" id="totalStarsBanner">⭐ Jami yulduzlar: <strong>0</strong></div>
-        <div class="kbd-hint">⌨️ Klaviatura: <strong>1–4</strong> javob, <strong>Enter</strong> keyingi savol</div>
+        <div class="kbd-hint">⌨️ Klaviatura: <strong>1–4</strong> javob, <strong>Enter</strong> keyingi</div>
       </footer>
     </section>
 
@@ -86,7 +180,7 @@
 
       <div class="timer-row" id="timerRow">
         <div class="timerWrap"><div class="timerBar" id="timerBar"></div></div>
-        <span class="timer-sec" id="timerSec">18s</span>
+        <span class="timer-sec" id="timerSec">20s</span>
       </div>
 
       <div class="progress-meta">
@@ -123,6 +217,9 @@
       </div>
       <h2 id="endTitle">Ajoyib natija!</h2>
       <p id="endMsg" class="end-msg"></p>
+      <div class="end-student-pill" id="endStudentPill"></div>
+
+      <div id="newBadgesBanner" class="new-badges-banner" hidden></div>
 
       <div class="statsRow">
         <div class="stat">
@@ -144,16 +241,57 @@
       </div>
 
       <div id="reviewSection" class="review-box" hidden>
-        <h3>📋 Xato qilingan misollar tahlili</h3>
+        <div class="review-head">
+          <h3>📋 Xato qilingan misollar</h3>
+          <button id="btnRetryMistakes" class="mini-action-btn" type="button">🛠️ Xatolarni qayta ishlash</button>
+        </div>
         <div id="reviewList" class="review-list"></div>
       </div>
 
       <div class="endBtns">
-        <button id="btnAgain" class="btn-primary" type="button">🔁 Yana o‘ynash</button>
-        <button id="btnChangeGrade" class="btn-secondary" type="button">🎓 Boshqa sinfni tanlash</button>
+        <button id="btnDownloadCert" class="btn-gold" type="button">📜 Faxriy diplomni yuklab olish (PNG)</button>
+        <div class="end-btn-row">
+          <button id="btnAgain" class="btn-primary" type="button">🔁 Yana o‘ynash</button>
+          <button id="btnChangeGrade" class="btn-secondary" type="button">🏠 Bosh sahifa</button>
+        </div>
+        <button id="btnEndLeaderboard" class="link-btn" type="button">🏆 Reyting jadvalini ko‘rish</button>
       </div>
     </section>
   </main>
+
+  <!-- ========== MODAL: BADGES ========== -->
+  <div id="modalBadges" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="badgesModalTitle">
+      <div class="modal-head">
+        <h3 id="badgesModalTitle">🏅 Yutuqlar va medallar</h3>
+        <button type="button" class="icon-btn modal-close" data-close="modalBadges" aria-label="Yopish">✖️</button>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: LEADERBOARD ========== -->
+  <div id="modalLeaderboard" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
+      <div class="modal-head">
+        <h3 id="lbModalTitle">🏆 Eng yaxshi natijalar</h3>
+        <button type="button" class="icon-btn modal-close" data-close="modalLeaderboard" aria-label="Yopish">✖️</button>
+      </div>
+      <div class="lb-filters" id="lbFilters">
+        <button type="button" data-lb="all" class="lb-tab active">Barchasi</button>
+        <button type="button" data-lb="1" class="lb-tab">1-sinf</button>
+        <button type="button" data-lb="2" class="lb-tab">2-sinf</button>
+        <button type="button" data-lb="3" class="lb-tab">3-sinf</button>
+        <button type="button" data-lb="4" class="lb-tab">4-sinf</button>
+        <button type="button" data-lb="5" class="lb-tab">5-sinf</button>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <div class="lb-footer">
+        <span class="lb-note">Natijalar shu qurilmada saqlanadi</span>
+        <button type="button" id="btnClearLb" class="danger-link">🗑️ Tozalash</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
